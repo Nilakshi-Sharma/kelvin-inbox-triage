@@ -85,4 +85,15 @@ NOTE_TO_CLIENT.md            the note to the client
 
 ## How this was built
 
-Built with an AI coding assistant, working from the brief and the data. The answer key was written by reading each email before looking at the tool's output. Not done: the screen recording stretch.
+The brief asked for Codex. I used **Claude Code** (Anthropic) instead, because it's the AI coding tool I had available.
+
+The process:
+1. Read the client brief and the data.
+2. Wrote down by hand the right outcome for each of the 24 emails ([tests/expected_decisions.json](tests/expected_decisions.json)).
+3. Built the tool with Claude Code and compared its output to that answer key.
+4. Reviewed the drafts and fixed the wording.
+5. Broke the code on purpose to confirm the tests catch real failures.
+
+No model API is used at runtime, so there are no keys in the repository.
+
+Not done: the screen recording stretch.
