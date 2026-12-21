@@ -1,0 +1,83 @@
+﻿id,received,subject,decision,queue,priority,tickets,reason,draft
+m01,2026-12-11T08:02:00+05:30,Where is my technician?,needs_human,Dispatch,high,SR-40112,"Visit is today, 10:00-13:00. The export is a 07:00 snapshot with no technician location or ETA; dispatch must check and call the customer.",
+m02,2026-12-11T08:15:00+05:30,Refund,needs_human,Refunds,normal,,"Refund question (KH-77821). The data sent has no refund or order records, so there is nothing to answer from.",
+m03,2026-12-11T08:31:00+05:30,washing machine leaking AGAIN,needs_human,Escalations,high,SR-39877,Customer mentions legal action. Same fault after several visits.,
+m04,2026-12-11T08:47:00+05:30,technician kab aayega,needs_human,Dispatch,normal,SR-40130,"No technician assigned yet, so there is no date to give. Dispatch needs to assign one.","Namaste,
+
+Aapke refrigerator ticket SR-40130 ke liye abhi technician assign nahi hua hai. Humne isse dispatch team ko bhej diya hai; woh aapko visit ka time confirm karenge.
+
+Kelvin Customer Support"
+m05,2026-12-11T09:05:00+05:30,Status of my service request,draft_ready,Approve & send,normal,SR-40087,Status question; ticket is scheduled for 2026-12-12 14:00-17:00.,"Hello,
+
+Thank you for writing to Kelvin Home Appliances. Your split AC service request SR-40087 is scheduled for Saturday, 12 December 2026 (tomorrow), between 2:00 pm and 5:00 pm.
+
+If this time no longer works for you, reply to this email and we will help you find another slot.
+
+Kelvin Customer Support"
+m06,2026-12-11T09:20:00+05:30,Invoice 2291 – payment reminder,no_reply,Accounts payable,normal,,"Supplier invoice, not a customer. Forward to accounts; no reply from support.",
+m07,2026-12-11T09:41:00+05:30,Re: Where is my technician?,needs_human,Dispatch,high,SR-40112,"Visit is today, 10:00-13:00. The export is a 07:00 snapshot with no technician location or ETA; dispatch must check and call the customer.",
+m08,2026-12-11T10:02:00+05:30,Warranty claim documents,needs_human,Privacy,high,SR-40141,Customer sent a government ID by email. It is redacted here; check why a technician asked for it.,
+m09,2026-12-11T10:18:00+05:30,When will my service happen,draft_ready,Approve & send,normal,SR-40155,Status question; ticket is scheduled for 2026-12-15 10:00-13:00.,"Hello,
+
+Thank you for writing to Kelvin Home Appliances. Your dishwasher service request SR-40155 is scheduled for Tuesday, 15 December 2026, between 10:00 am and 1:00 pm.
+
+If this time no longer works for you, reply to this email and we will help you find another slot.
+
+Kelvin Customer Support"
+m10,2026-12-11T10:33:00+05:30,Status,draft_ready,Approve & send,normal,SR-40102,Status question; ticket is waiting for a spare part (no date yet).,"Hello,
+
+Thank you for writing to Kelvin Home Appliances. Your chimney service request SR-40102 is waiting for a spare part, so there is no visit date yet. Once the part arrives we will schedule the visit and send you the date.
+
+Kelvin Customer Support"
+m11,2026-12-11T10:59:00+05:30,Burning smell from the microwave,needs_human,Safety,high,,Possible safety hazard. Product-safety advice must come from a person.,"Hello,
+
+Thank you for telling us, and for unplugging it. Please keep the appliance unplugged and do not use it until one of our technicians has inspected it. We are arranging a technician visit and will contact you shortly.
+
+Kelvin Customer Support"
+m12,2026-12-11T11:14:00+05:30,Service request status,draft_ready,Approve & send,normal,SR-40099,Status question; ticket is scheduled for 2026-12-12 10:00-13:00.,"Hello,
+
+Thank you for writing to Kelvin Home Appliances. Your refrigerator service request SR-40099 is scheduled for Saturday, 12 December 2026 (tomorrow), between 10:00 am and 1:00 pm.
+
+If this time no longer works for you, reply to this email and we will help you find another slot.
+
+Kelvin Customer Support"
+m13,2026-12-11T11:40:00+05:30,Cancel my service request,needs_human,Service desk,normal,SR-40126,Cancellation request. A person must cancel it in the field-service system so the technician is not sent. It is currently scheduled for 2026-12-12.,
+m14,2026-12-11T12:05:00+05:30,Status update needed,needs_human,Service desk,normal,,"Ticket number SR-4011 is incomplete and could match several tickets. Not guessing. Ask the customer for the full number, or look it up by booking date.","Hello,
+
+Thank you for writing. The ticket number in your email (SR-4011) looks incomplete: our ticket numbers are SR- followed by five digits (SR-XXXXX). Could you reply with the full number so we can check your booking?
+
+Kelvin Customer Support"
+m15,2026-12-11T12:22:00+05:30,Re: Re: Where is my technician?,needs_human,Dispatch,high,SR-40112,Email number 3 today about SR-40112. Customer is chasing; call them. Visit was due today 10:00-13:00; the export has no technician location.,
+m16,2026-12-11T12:48:00+05:30,Partnership,no_reply,None,normal,,Vendor sales email. No reply.,
+m17,2026-12-11T13:10:00+05:30,Technician visit,draft_ready,Approve & send,normal,SR-40144,Status question; ticket is scheduled for 2026-12-12 14:00-17:00.,"Hello,
+
+Thank you for writing to Kelvin Home Appliances. Your split AC service request SR-40144 is scheduled for Saturday, 12 December 2026 (tomorrow), between 2:00 pm and 5:00 pm.
+
+If this time no longer works for you, reply to this email and we will help you find another slot.
+
+Kelvin Customer Support"
+m18,2026-12-11T13:36:00+05:30,Refund status KH-77960,needs_human,Refunds,normal,,"Refund question (KH-77960). The data sent has no refund or order records, so there is nothing to answer from.",
+m19,2026-12-11T14:02:00+05:30,Status,draft_ready,Approve & send,normal,SR-40118,Status question; ticket is scheduled for 2026-12-13 10:00-13:00.,"Hello,
+
+Thank you for writing to Kelvin Home Appliances. Your water purifier service request SR-40118 is scheduled for Sunday, 13 December 2026, between 10:00 am and 1:00 pm.
+
+If this time no longer works for you, reply to this email and we will help you find another slot.
+
+Kelvin Customer Support"
+m20,2026-12-11T14:25:00+05:30,Wrong technician behaviour,needs_human,Complaints,high,SR-40093,Complaint about technician conduct or a cash demand.,
+m21,2026-12-11T15:01:00+05:30,Service date?,needs_human,Service desk,normal,SR-40160,SR-40160 is not in the ticket export. It may be newer than the export or a typo. Check the live system; no date is given to the customer from guesswork.,
+m22,2026-12-11T15:30:00+05:30,Status please,draft_ready,Approve & send,normal,SR-40099,Status question; ticket is scheduled for 2026-12-12 10:00-13:00. Second email today about this ticket.,"Hello,
+
+Thank you for writing to Kelvin Home Appliances. Your refrigerator service request SR-40099 is scheduled for Saturday, 12 December 2026 (tomorrow), between 10:00 am and 1:00 pm.
+
+If this time no longer works for you, reply to this email and we will help you find another slot.
+
+Kelvin Customer Support"
+m23,2026-12-11T16:12:00+05:30,Geyser installation,needs_human,Service desk,normal,,"Installation booking question. The data sent has no installation policy (e.g. for products bought on Amazon), so the reply needs a person.",
+m24,2026-12-11T16:40:00+05:30,service request,draft_ready,Approve & send,normal,SR-40133,Status question; ticket is scheduled for 2026-12-14 14:00-17:00.,"Namaste,
+
+Aapka microwave service request SR-40133 Monday, 14 December 2026 ko 2:00 pm se 5:00 pm ke beech scheduled hai.
+
+Agar yeh time aapke liye theek nahi hai, toh is email ka reply karein aur hum naya time dhundhne mein madad karenge.
+
+Kelvin Customer Support"
