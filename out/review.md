@@ -239,7 +239,7 @@ Ticket facts: `SR-40141` Front-load washer, status `awaiting_documents`, visit `
 ```text
 Hello,
 
-Thank you for telling us, and for unplugging it. Please keep the appliance unplugged and do not use it until one of our technicians has inspected it. We are arranging a technician visit and will contact you shortly.
+Thank you for telling us. For your safety, please unplug the appliance if you have not already, and do not use it until one of our technicians has inspected it. We are arranging a technician visit and will contact you shortly.
 
 Kelvin Customer Support
 ```

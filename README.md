@@ -4,6 +4,8 @@ A take-home for a Forward Deployed Engineer role. The client wanted AI to auto-r
 
 The note to the client is in **[NOTE_TO_CLIENT.md](NOTE_TO_CLIENT.md)**.
 
+**Live page:** https://nilakshi-sharma.github.io/kelvin-inbox-triage/ runs this same `triage.py` in the browser (via Pyodide). It shows all 24 results, lets you type your own email and see the decision, and runs the 12 tests on the page.
+
 ## Run it (one command, no installs, no API key)
 
 Requires Python 3.10+ and nothing else (standard library only).

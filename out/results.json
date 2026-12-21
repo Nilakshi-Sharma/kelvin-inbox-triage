@@ -323,7 +323,7 @@
     "queue": "Safety",
     "priority": "high",
     "reason": "Possible safety hazard. Product-safety advice must come from a person.",
-    "draft": "Hello,\n\nThank you for telling us, and for unplugging it. Please keep the appliance unplugged and do not use it until one of our technicians has inspected it. We are arranging a technician visit and will contact you shortly.\n\nKelvin Customer Support"
+    "draft": "Hello,\n\nThank you for telling us. For your safety, please unplug the appliance if you have not already, and do not use it until one of our technicians has inspected it. We are arranging a technician visit and will contact you shortly.\n\nKelvin Customer Support"
   },
   {
     "id": "m12",

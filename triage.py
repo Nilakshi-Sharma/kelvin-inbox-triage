@@ -220,7 +220,7 @@ def holding_unassigned(t: dict, lang: str) -> str:
 
 HOLDING_SAFETY = (
     "Hello,\n\n"
-    "Thank you for telling us, and for unplugging it. Please keep the appliance unplugged "
+    "Thank you for telling us. For your safety, please unplug the appliance if you have not already, "
     "and do not use it until one of our technicians has inspected it. "
     "We are arranging a technician visit and will contact you shortly.\n\n"
     f"{SIGN_OFF}"

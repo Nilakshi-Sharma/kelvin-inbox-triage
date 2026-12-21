@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelvin support inbox: triage, running live</title>
+<style>
+  :root {
+    --ink: #1c1f24; --muted: #5d6470; --line: #e3e6ea; --bg: #f7f8fa; --card: #fff;
+    --ready: #1f7a4d; --ready-bg: #e6f4ec;
+    --human: #9a5b00; --human-bg: #fdf1dc;
+    --none: #55606e; --none-bg: #eceff2;
+    --high: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 36px 0 12px; }
+  p { margin: 0 0 10px; }
+  .lede { color: var(--muted); max-width: 720px; }
+  a { color: #1a56b0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #eef0f3; padding: 1px 5px; border-radius: 4px; }
+  #status { margin: 18px 0; padding: 10px 14px; border-radius: 8px; background: #eaf1fb; color: #1a3e72; }
+  #status.err { background: #fde8e6; color: var(--high); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 28px; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filters button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .card.new { border-color: #1a56b0; box-shadow: 0 0 0 2px #cfe0f7; }
+  .row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .id { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: 13px; }
+  .subj { font-weight: 600; }
+  .time { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .badge { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+  .b-draft_ready { color: var(--ready); background: var(--ready-bg); }
+  .b-needs_human { color: var(--human); background: var(--human-bg); }
+  .b-no_reply { color: var(--none); background: var(--none-bg); }
+  .high { color: var(--high); font-weight: 600; font-size: 12px; }
+  .queue { font-size: 13px; color: var(--muted); }
+  blockquote { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--line); color: #333; background: #fafbfc; white-space: pre-wrap; }
+  .why { font-size: 14px; }
+  .facts { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+  pre.draft { white-space: pre-wrap; background: #f3f6f4; border: 1px solid #dbe6df; border-radius: 8px; padding: 10px 12px; font: 14px/1.5 system-ui, sans-serif; margin: 8px 0 0; }
+  pre.draft.holding { background: #fbf7ee; border-color: #eadfc6; }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
+  label { font-size: 13px; font-weight: 600; display: grid; gap: 4px; }
+  input, textarea { font: inherit; padding: 8px 10px; border: 1px solid #cdd2d8; border-radius: 6px; width: 100%; }
+  textarea { min-height: 80px; resize: vertical; }
+  .btn { background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; justify-self: start; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .examples { font-size: 13px; color: var(--muted); }
+  .examples button { border: 0; background: none; color: #1a56b0; text-decoration: underline; cursor: pointer; font: inherit; padding: 0 4px; }
+  pre#tests { background: #111; color: #d6f5d6; border-radius: 8px; padding: 12px; font-size: 12px; overflow-x: auto; white-space: pre-wrap; max-height: 360px; overflow-y: auto; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } .time { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kelvin support inbox: triage, running live</h1>
+  <p class="lede">This page runs the project's actual <code>triage.py</code> in your browser, using Python compiled for the web (Pyodide). It reads the sample inbox, decides what to do with each email, and drafts replies only where the ticket data supports one. Nothing is sent anywhere; no email is ever sent automatically.</p>
+  <p class="lede"><a href="https://github.com/Nilakshi-Sharma/kelvin-inbox-triage">Source code</a> · <a href="https://github.com/Nilakshi-Sharma/kelvin-inbox-triage/blob/main/NOTE_TO_CLIENT.md">Note to the client</a></p>
+
+  <div id="status">Loading Python in your browser (about 10 seconds the first time)…</div>
+
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><b id="n-ready">–</b><span>Draft ready: a person approves and sends</span></div>
+    <div class="stat"><b id="n-human">–</b><span>Needs a person: routed with the reason</span></div>
+    <div class="stat"><b id="n-none">–</b><span>No reply: not from a customer</span></div>
+  </div>
+
+  <h2>Try your own email</h2>
+  <form id="try">
+    <p class="examples">Examples:
+      <button type="button" data-s="Visit time?" data-b="When is SR-40155 coming?">a status question</button>·
+      <button type="button" data-s="Urgent" data-b="SR-40087 status please. Also the AC is giving off smoke.">status plus smoke</button>·
+      <button type="button" data-s="Status" data-b="SR-4015 status?">incomplete ticket</button>·
+      <button type="button" data-s="kab aayega" data-b="sr 40118 kab aayega batao">Hinglish</button>·
+      <button type="button" data-s="ID" data-b="My Aadhaar is 1234 5678 9012 for SR-40141">an ID number</button>
+    </p>
+    <label>Subject <input id="f-subject" required value="When will my service happen"></label>
+    <label>Email body <textarea id="f-body" required>Hi, SR-40118 - when is the technician coming?</textarea></label>
+    <label>Received (date it was sent; ticket dates are compared against it) <input id="f-received" value="2026-12-11T17:00:00+05:30"></label>
+    <button class="btn" id="run-one" disabled>Run triage on this email</button>
+  </form>
+  <div id="try-result"></div>
+
+  <h2>All 24 emails from the sample inbox</h2>
+  <div class="filters" id="filters">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="draft_ready" aria-pressed="false">Draft ready</button>
+    <button data-f="needs_human" aria-pressed="false">Needs a person</button>
+    <button data-f="no_reply" aria-pressed="false">No reply</button>
+    <button data-f="high" aria-pressed="false">High priority</button>
+  </div>
+  <div id="list"></div>
+
+  <h2>Run the tests</h2>
+  <p>The same 12 tests as <code>python -m unittest -v</code> in the repository, run here in your browser.</p>
+  <button class="btn" id="run-tests" disabled>Run tests</button>
+  <pre id="tests" hidden></pre>
+
+  <footer>All names, tickets and numbers are invented (from the take-home brief). ID and phone numbers are redacted before display.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+const LABEL = { draft_ready: "Draft ready", needs_human: "Needs a person", no_reply: "No reply" };
+const FILES = ["triage.py", "data/client-inbox.json", "tests/__init__.py",
+               "tests/test_triage.py", "tests/expected_decisions.json"];
+let py, results = [], filter = "all";
+
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "class" ? (n.className = v) : n.setAttribute(k, v);
+  for (const k of kids) if (k != null) n.append(k);  // strings become text nodes: no HTML injection
+  return n;
+}
+
+function card(r, isNew) {
+  const c = el("div", { class: "card" + (isNew ? " new" : ""), "data-decision": r.decision, "data-priority": r.priority });
+  c.append(el("div", { class: "row" },
+    el("span", { class: "id" }, r.id),
+    el("span", { class: "subj" }, r.subject),
+    el("span", { class: "badge b-" + r.decision }, LABEL[r.decision]),
+    r.priority === "high" ? el("span", { class: "high" }, "HIGH PRIORITY") : null,
+    el("span", { class: "queue" }, "→ " + r.queue),
+    el("span", { class: "time" }, r.received.slice(0, 16).replace("T", " "))));
+  c.append(el("blockquote", {}, r.body_redacted));
+  c.append(el("div", { class: "why" }, el("b", {}, "Why: "), r.reason));
+  const f = r.ticket_facts[0];
+  if (f) c.append(el("div", { class: "facts" },
+    `Ticket facts used: ${f.ticket} · ${f.product} · status ${f.status} · visit ${f.visit_date ?? "none"} ${f.slot ?? ""}`));
+  if (r.draft) {
+    const ready = r.decision === "draft_ready";
+    const d = el("details", ready || isNew ? { open: "" } : {},
+      el("summary", {}, ready ? "Draft reply (for a person to approve)" : "Suggested holding reply (a person edits it first)"),
+      el("pre", { class: "draft" + (ready ? "" : " holding") }, r.draft));
+    c.append(d);
+  }
+  return c;
+}
+
+function render() {
+  const list = $("list");
+  list.replaceChildren(...results
+    .filter(r => filter === "all" || r.decision === filter || (filter === "high" && r.priority === "high"))
+    .map(r => card(r, false)));
+  const n = (d) => results.filter(r => r.decision === d).length;
+  $("n-ready").textContent = n("draft_ready");
+  $("n-human").textContent = n("needs_human");
+  $("n-none").textContent = n("no_reply");
+  $("stats").hidden = false;
+}
+
+async function runTriage(extra) {
+  py.globals.set("EXTRA_JSON", JSON.stringify(extra));
+  return JSON.parse(await py.runPythonAsync(`
+import json, importlib, triage
+importlib.reload(triage)
+inbox = json.load(open("data/client-inbox.json", encoding="utf-8"))
+inbox["inbox"] = inbox["inbox"] + json.loads(EXTRA_JSON)
+json.dumps(triage.triage(inbox), ensure_ascii=False)
+`));
+}
+
+async function boot() {
+  try {
+    py = await loadPyodide();
+    py.FS.mkdirTree("/app/data"); py.FS.mkdirTree("/app/tests");
+    for (const f of FILES) {
+      const res = await fetch(f, { cache: "no-store" });
+      if (!res.ok) throw new Error(`could not load ${f} (${res.status})`);
+      py.FS.writeFile("/app/" + f, await res.text());
+    }
+    await py.runPythonAsync(`import os, sys; os.chdir("/app"); sys.path.insert(0, "/app")`);
+    results = await runTriage([]);
+    render();
+    $("status").textContent = `Ran triage.py on ${results.length} emails in your browser. Ticket facts are from the export taken at ${results[0].facts_as_of}.`;
+    $("run-one").disabled = false; $("run-tests").disabled = false;
+  } catch (e) {
+    $("status").className = "err";
+    $("status").textContent = "Could not start: " + e.message;
+  }
+}
+
+$("filters").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  filter = b.dataset.f;
+  for (const x of $("filters").children) x.setAttribute("aria-pressed", x === b);
+  render();
+});
+
+document.querySelector(".examples").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("f-subject").value = b.dataset.s; $("f-body").value = b.dataset.b;
+});
+
+$("try").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("run-one").disabled = true;
+  try {
+    const msg = { id: "you", received: $("f-received").value.trim(), subject: $("f-subject").value, body: $("f-body").value };
+    const out = await runTriage([msg]);
+    $("try-result").replaceChildren(card(out.find(r => r.id === "you"), true));
+  } catch (err) {
+    $("try-result").replaceChildren(el("div", { class: "card" }, "Error: " + err.message.split("\n").slice(-2).join(" ")));
+  } finally { $("run-one").disabled = false; }
+});
+
+$("run-tests").addEventListener("click", async () => {
+  $("run-tests").disabled = true;
+  const out = $("tests"); out.hidden = false; out.textContent = "Running…";
+  out.textContent = await py.runPythonAsync(`
+import io, unittest, importlib, triage
+importlib.reload(triage)
+buf = io.StringIO()
+suite = unittest.defaultTestLoader.discover("tests", top_level_dir=".")
+unittest.TextTestRunner(stream=buf, verbosity=2).run(suite)
+buf.getvalue()
+`);
+  $("run-tests").disabled = false;
+});
+
+boot();
+</script>
+</body>
+</html>
